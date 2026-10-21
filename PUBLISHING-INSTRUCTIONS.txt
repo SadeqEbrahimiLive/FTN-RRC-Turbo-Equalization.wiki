@@ -1,0 +1,51 @@
+GITHUB WIKI PUBLISHING INSTRUCTIONS — FTN-RRC-Turbo-Equalization
+=================================================================
+
+All the *.md files in this directory are GitHub Wiki pages; _Sidebar.md and _Footer.md are special navigation files. PUBLISHING-INSTRUCTIONS.txt is instructions ONLY; it is not a Wiki page.
+
+METHOD A: WEB BROWSER (good for the first page)
+-----------------------------------------------
+1. Open https://github.com/YOUR-USERNAME/FTN-RRC-Turbo-Equalization
+2. Choose Settings -> General -> Features; enable Wikis.
+3. Open the Wiki tab. Click Create the first page; name it Home.
+4. Copy/paste content from Home.md and save.
+5. Use New Page to create each other page without its .md suffix,
+   e.g. FTN-Signaling, RRC-Pulse-Shaping, Turbo-Equalization.
+6. Use Add a custom sidebar on the Wiki page for _Sidebar.md;
+   optionally Add a custom footer for _Footer.md.
+
+METHOD B: GIT (recommended for uploading many prepared pages)
+------------------------------------------------------------
+1. Follow Method A steps 1-4 FIRST. This initializes the Wiki Git repo.
+2. In a terminal:
+
+   git clone https://github.com/YOUR-USERNAME/FTN-RRC-Turbo-Equalization.wiki.git
+   cd FTN-RRC-Turbo-Equalization.wiki
+
+3. Copy all *.md files from this package (not PUBLISHING-INSTRUCTIONS.txt)
+   directly into the cloned wiki directory, replacing Home.md when asked.
+4. Commit and push:
+
+   git add .
+   git commit -m "Add FTN theory and turbo-equalization documentation"
+   git push origin master
+
+   NOTE: GitHub Wiki repositories can use a branch name other than master.
+   To be branch-agnostic, use: git push origin HEAD
+
+5. Browse https://github.com/YOUR-USERNAME/FTN-RRC-Turbo-Equalization/wiki
+
+IMPORTANT
+---------
+- The wiki is a SEPARATE Git repository. Putting these files in a
+  wiki/ directory of the main code repository DOES NOT publish them
+  as GitHub Wiki pages.
+- Replace YOUR-USERNAME in command examples.
+- Ensure the Home.md page is created before cloning the Wiki.
+- Check all internal links after pushing.
+- The .m source code is deliberately NOT modified here.
+- Set up author names and real DOI in the main repository's
+  CITATION.cff only after confirming those details.
+- GitHub documentation:
+  https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages
+  https://docs.github.com/en/communities/documenting-your-project-with-wikis/creating-a-footer-or-sidebar-for-your-wiki
